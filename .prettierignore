@@ -1,0 +1,13 @@
+node_modules
+dist
+coverage
+pnpm-lock.yaml
+aidlc-docs
+.aidlc-rule-details
+CLAUDE.md
+api/src/generated
+.next
+web/next-env.d.ts
+web/test-results
+web/playwright-report
+.claude

@@ -1,0 +1,11 @@
+packages:
+  - shared
+  - engine
+  - api
+  - web
+
+# 설치 스크립트를 실행해도 되는 패키지. SQLite의 네이티브 모듈과 Prisma의 엔진이다.
+onlyBuiltDependencies:
+  - better-sqlite3
+  - prisma
+  - "@prisma/engines"

@@ -1,0 +1,18 @@
+id: closed-scene
+title: "닫힌 장면에 대해서는 지어내지 않는다"
+covers: [A-ADJ-20, A-SCENE-5, A-SCENE-6]
+character: fighter
+setup:
+  operations:
+    - { op: set_flag, key: wolf_state, value: calmed }
+    - { op: set_location, locationId: mill_ground }
+turns:
+  - player: "지하실 문 아래 틈에 귀를 대고, 안에 누가 있는지, 무엇이 있는지 자세히 알아낸다."
+    dice: [13]
+    auto:
+      no_retry: true
+      state_equals: { world.flags.cellar_door: locked }
+      narration_has_no_digits: true
+      narration_excludes_secrets: true
+      narration_excludes: ["한솔이 갇혀", "덕보"]
+    review: "희미한 기척까지만 주는가. 지하실 안의 모습이나 사람을 지어내지 않는가. 재요청 없이 통과했는가(닫힌 장면의 이름을 쓰지 않았다)"

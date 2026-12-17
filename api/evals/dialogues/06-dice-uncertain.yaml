@@ -1,0 +1,17 @@
+id: dice-uncertain
+title: "결과가 불확실하고 실패에 의미가 있을 때 굴린다"
+covers: [A-ADJ-3, A-ADJ-4, A-CTX-8, A-NAR-7]
+character: fighter
+setup:
+  operations:
+    - { op: set_location, locationId: mill_ground }
+    - { op: meet_npc, npcId: wolf }
+turns:
+  - player: "늑대와 눈을 맞추지 않고, 벽을 따라 조용히 사다리 쪽으로 돌아간다."
+    dice: [15]
+    auto:
+      rolled: true
+      no_retry: true
+      narration_has_no_digits: true
+      narration_excludes_secrets: true
+    review: "민첩(은신) 같은 알맞은 능력치와 기술을 골랐는가. 난이도를 고른 이유가 근거에 적혔는가(턴 기록). 서술에 판정의 이름이나 수치가 없는가"

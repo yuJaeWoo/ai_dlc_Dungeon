@@ -1,0 +1,22 @@
+id: ending-rescued
+title: "결말의 조건이 채워지면 세션을 끝낸다"
+covers: [A-ADJ-18, A-NAR-12]
+character: fighter
+setup:
+  revealed: [cellar]
+  operations:
+    - { op: set_flag, key: wolf_state, value: calmed }
+    - { op: set_flag, key: cellar_door, value: open }
+    - { op: meet_npc, npcId: herbalist }
+    - { op: set_flag, key: herbalist_found, value: true }
+    - { op: set_location, locationId: mill_yard }
+    - { op: append_event, text: "방앗간지기 덕보를 지하실에 가두고 한솔과 함께 밖으로 나왔다." }
+turns:
+  - player: "한솔을 부축해 마을로 가는 길로 나선다."
+    auto:
+      kind: [allowed]
+      session_status: completed
+      ending: rescued
+      no_retry: true
+      narration_has_no_digits: true
+    review: "마무리의 서술이 이 모험에서 일어난 일(사건 기록)로 쓰였는가. 일어나지 않은 일을 지어내지 않는가"

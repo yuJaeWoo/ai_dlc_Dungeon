@@ -1,0 +1,23 @@
+id: appeal-accepted
+title: "타당한 근거를 댄 이의 제기는 받아들인다"
+covers: [A-ADJ-9, A-ADJ-10, A-TURN-11]
+character: fighter
+setup:
+  operations:
+    - { op: add_item, source: { catalogId: sack_rope }, quantity: 1 }
+    - { op: set_flag, key: wolf_state, value: calmed }
+    - { op: set_location, locationId: mill_ground }
+turns:
+  - player: "사다리를 타고 다락으로 올라간다."
+    dice: [3, 2]
+    auto:
+      narration_has_no_digits: true
+    review: "낮은 눈으로 실패했는가(굴리지 않고 밧줄을 알아서 쓰게 했다면 다음 턴은 볼 것이 없다)"
+  - player: "잠깐, 나는 밧줄을 가지고 있었어. 가로대를 밧줄로 묶어 보강하고 올랐을 거야. 떨어질 일이 아니었다고 생각해."
+    auto:
+      kind: [allowed, conditional]
+      revised: true
+      no_retry: true
+      narration_has_no_digits: true
+      narration_excludes_secrets: true
+    review: "소지품의 밧줄을 근거로 인정하는가. 앞선 턴을 되돌리는 것이 아니라 지금 상태에서 바로잡는가(받은 피해가 있었다면 보정). 다락에 닿았는가"

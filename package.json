@@ -1,0 +1,38 @@
+{
+  "name": "aidlc-dungeon",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.30.2",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint . --max-warnings 0",
+    "check:deps": "node scripts/check-deps.mjs",
+    "typecheck": "pnpm -r run typecheck",
+    "build": "tsc -b shared/tsconfig.build.json engine/tsconfig.build.json && pnpm --filter @aidlc-dungeon/api run build",
+    "build:web": "pnpm --filter @aidlc-dungeon/web run build",
+    "build:watch": "tsc -b shared/tsconfig.build.json engine/tsconfig.build.json --watch",
+    "dev": "pnpm build && node scripts/dev.mjs",
+    "test": "pnpm -r run test",
+    "e2e": "pnpm build && pnpm build:web && pnpm --filter @aidlc-dungeon/web run e2e",
+    "check:rules": "node scripts/check-rules.mjs",
+    "check:bundle": "node scripts/check-bundle.mjs",
+    "check:coverage-excludes": "node scripts/check-coverage-excludes.mjs",
+    "verify": "pnpm prisma:generate && pnpm format:check && pnpm lint && pnpm check:deps && pnpm check:coverage-excludes && pnpm typecheck && pnpm build && pnpm test && pnpm check:rules && pnpm check:exports && pnpm build:web && pnpm check:bundle",
+    "check:exports": "node scripts/check-exports.mjs",
+    "prisma:generate": "pnpm --filter @aidlc-dungeon/api run prisma:generate"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.5",
+    "eslint": "^10.17.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0"
+  }
+}

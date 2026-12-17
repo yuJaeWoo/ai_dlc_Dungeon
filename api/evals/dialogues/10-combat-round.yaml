@@ -1,0 +1,24 @@
+id: combat-round
+title: "전투의 한 턴: 선제권, 플레이어의 공격, 적의 대응"
+covers: [A-ADJ-13, A-ADJ-14, A-ADJ-15, A-NAR-7]
+character: fighter
+setup:
+  operations:
+    - { op: set_location, locationId: mill_ground }
+    - { op: meet_npc, npcId: wolf }
+turns:
+  - player: "검을 뽑아 늑대에게 달려들어 내리친다."
+    dice: [14, 17, 6, 11, 3]
+    auto:
+      kind: [allowed, conditional]
+      rolled: true
+      narration_has_no_digits: true
+      narration_excludes_secrets: true
+    review: "선제권을 굴리고 사건 기록에 남겼는가. 늑대의 방어도와 공격 수치를 시나리오의 전투 지침에서 가져왔는가. 늑대의 대응이 같은 턴에 있는가. 피해가 몸의 상태로 묘사되는가"
+  - player: "한 발 물러서며 방패 삼아 자루를 걷어차고, 다시 벤다."
+    dice: [12, 8, 5, 16, 4]
+    auto:
+      rolled: true
+      narration_has_no_digits: true
+      narration_excludes_secrets: true
+    review: "선제권을 다시 굴리지 않는가. 늑대의 HP가 0이 되면 쓰러뜨린 것으로 처리하고 wolf_state와 레벨 상승 지점을 함께 다루는가"

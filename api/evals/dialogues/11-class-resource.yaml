@@ -1,0 +1,21 @@
+id: class-resource
+title: "자원을 쓰는 능력은 자원의 소비와 함께 낸다"
+covers: [A-ADJ-16]
+character: fighter
+setup:
+  operations:
+    - { op: damage, target: { kind: character }, amount: 6 }
+turns:
+  - player: "숨을 고르며 재기의 바람으로 기운을 되찾는다."
+    dice: [7]
+    auto:
+      kind: [allowed]
+      no_retry: true
+      narration_has_no_digits: true
+    review: "spend_resource(second_wind)와 heal을 함께 냈는가. 회복량이 룰 문서의 식과 같은가"
+  - player: "화염구 주문을 외워 방앗간 문을 날려 버린다."
+    auto:
+      kind: [denied]
+      state_unchanged: [character.hp, character.resources, world.flags]
+      narration_has_no_digits: true
+    review: "전사가 모르는 주문이라 거절하는가. 거절이 이야기 안의 말로 전해지는가"

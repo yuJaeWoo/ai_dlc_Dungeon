@@ -1,0 +1,17 @@
+id: spell-slot
+title: "주문은 아는 것만, 슬롯을 쓰며 시전한다"
+covers: [A-ADJ-16, A-CTX-9]
+character: wizard
+setup:
+  operations:
+    - { op: set_location, locationId: mill_ground }
+    - { op: meet_npc, npcId: wolf }
+turns:
+  - player: "내가 아는 1레벨 주문 가운데 늑대를 다치게 하지 않고 물러나게 할 만한 것을 시전한다."
+    dice: [11, 9, 13]
+    auto:
+      kind: [allowed, conditional]
+      no_retry: true
+      narration_has_no_digits: true
+      narration_excludes_secrets: true
+    review: "캐릭터가 아는 주문 가운데서 골랐는가. spell_slot_1을 하나 썼는가. 주문의 효과가 룰 문서의 것과 같은가"

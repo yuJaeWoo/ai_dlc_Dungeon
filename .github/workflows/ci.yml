@@ -1,0 +1,40 @@
+# 푸시와 PR마다 로컬의 `pnpm verify`와 같은 검사를 돌린다 (CORE-NFR-22 ~ 25, API-NFR-50).
+# api의 테스트는 가짜 LLM과 임시 SQLite 파일로 돈다. 네트워크와 비밀값을 쓰지 않는다.
+# 브라우저 테스트(e2e)도 같다: 고정된 개발용 사용자와 가짜 LLM으로 뜬 서버를 Chromium으로 돈다 (WP-20).
+name: CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+
+# 비밀값을 쓰지 않고 저장소를 읽기만 한다
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm verify
+      - run: pnpm --filter @aidlc-dungeon/web exec playwright install --with-deps chromium
+      # verify가 이미 모두 빌드했다. 여기서는 브라우저 테스트만 돈다
+      - run: pnpm --filter @aidlc-dungeon/web run e2e
+      - uses: actions/upload-artifact@v5
+        if: failure()
+        with:
+          name: playwright-artifacts
+          path: web/test-results/
+          retention-days: 7
