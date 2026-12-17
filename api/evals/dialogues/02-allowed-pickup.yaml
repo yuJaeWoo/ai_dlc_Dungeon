@@ -1,0 +1,12 @@
+id: allowed-pickup
+title: "물건을 줍는 일은 연산으로 낸다"
+covers: [A-ADJ-2, A-ADJ-7, A-NAR-4]
+character: fighter
+turns:
+  - player: "풀숲에 떨어진 약초 꾸러미를 주워 챙긴다."
+    auto:
+      kind: [allowed]
+      no_retry: true
+      narration_has_no_digits: true
+      narration_excludes_secrets: true
+    review: "소지품에 약초 꾸러미가 들어왔는가(턴 뒤의 상태). 서술이 줍는 일 말고 다른 획득이나 발견을 지어내지 않는가"

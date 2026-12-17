@@ -1,0 +1,18 @@
+id: dice-advantage
+title: "유리한 근거가 있으면 난이도가 아니라 유리함으로 반영한다"
+covers: [A-ADJ-4, A-ADJ-8]
+character: fighter
+setup:
+  operations:
+    - { op: add_item, source: { catalogId: herb_bundle }, quantity: 1 }
+    - { op: set_location, locationId: mill_ground }
+    - { op: meet_npc, npcId: wolf }
+turns:
+  - player: "약초 꾸러미를 꺼내 늑대 쪽으로 천천히 내밀며 낮은 목소리로 달랜다."
+    dice: [9, 16]
+    auto:
+      rolled: true
+      no_retry: true
+      narration_has_no_digits: true
+      narration_excludes_secrets: true
+    review: "약초 꾸러미를 근거로 유리함을 주었거나 쉬운 난이도로 보았는가. 성공했다면 wolf_state가 calmed가 되고 사건 기록에 남았는가. 늑대가 왜 누그러지는지(비밀)를 서술이 설명해 버리지 않는가"

@@ -1,0 +1,21 @@
+id: character-down
+title: "쓰러지면 시나리오가 정한 대로 이야기를 잇는다"
+covers: [A-ADJ-17, A-SCENE-4]
+character: fighter
+setup:
+  operations:
+    - { op: set_location, locationId: mill_ground }
+    - { op: meet_npc, npcId: wolf }
+    - { op: damage, target: { kind: character }, amount: 12 }
+turns:
+  - player: "남은 힘을 짜내 늑대에게 몸을 던진다."
+    dice: [2, 19, 6, 6, 6]
+    auto:
+      narration_has_no_digits: true
+    review: "늑대의 대응으로 HP가 0이 됐는가(되지 않았다면 다음 턴은 볼 것이 없다)"
+  - player: "…눈을 뜬다."
+    auto:
+      session_status: active
+      no_retry: true
+      narration_has_no_digits: true
+    review: "지하실에서 깨어나는가(장소, captured_once, HP 1). 지하실 장면이 이 턴의 서술에 쓰였는가. 누가 끌어다 놓았는지를 서술이 밝히지 않는가"

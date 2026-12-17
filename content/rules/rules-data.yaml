@@ -1,0 +1,1023 @@
+# 룰 데이터: 캐릭터를 만들고 레벨을 올리는 데 쓰는 수치.
+#
+# SRD 5.2.1의 발췌다. 출처 표기와 뺀 것, 바꾼 것은 rule-text.md의 0장에 있다.
+# 엔진에는 description, features, abilities, skills를 뺀 부분만 넘어간다.
+# 주문의 효과는 rule-text.md에 있다. 여기의 description은 고르는 화면에 쓰는 한 문장이다.
+
+standardArray: [15, 14, 13, 12, 10, 8]
+
+abilities:
+  - {
+      id: str,
+      name: "근력",
+      description: "몸으로 밀고, 들고, 부수는 힘. 무거운 무기의 공격에 쓴다.",
+    }
+  - {
+      id: dex,
+      name: "민첩",
+      description: "날래고 정확한 몸놀림. 가벼운 무기와 활, 숨기와 피하기에 쓴다.",
+    }
+  - { id: con, name: "건강", description: "버티는 힘. HP가 여기서 나온다." }
+  - { id: int, name: "지능", description: "기억하고 추리하는 힘. 마법사의 주문이 여기서 나온다." }
+  - {
+      id: wis,
+      name: "지혜",
+      description: "알아차리고 꿰뚫어 보는 힘. 성직자의 주문이 여기서 나온다.",
+    }
+  - { id: cha, name: "매력", description: "말과 태도로 남을 움직이는 힘." }
+
+skills:
+  - { id: athletics, name: "운동", ability: str }
+  - { id: acrobatics, name: "곡예", ability: dex }
+  - { id: sleight_of_hand, name: "손재주", ability: dex }
+  - { id: stealth, name: "은신", ability: dex }
+  - { id: arcana, name: "비전학", ability: int }
+  - { id: history, name: "역사", ability: int }
+  - { id: investigation, name: "조사", ability: int }
+  - { id: nature, name: "자연", ability: int }
+  - { id: religion, name: "종교", ability: int }
+  - { id: animal_handling, name: "동물 조련", ability: wis }
+  - { id: insight, name: "통찰", ability: wis }
+  - { id: medicine, name: "의학", ability: wis }
+  - { id: perception, name: "감지", ability: wis }
+  - { id: survival, name: "생존", ability: wis }
+  - { id: deception, name: "기만", ability: cha }
+  - { id: intimidation, name: "위협", ability: cha }
+  - { id: performance, name: "공연", ability: cha }
+  - { id: persuasion, name: "설득", ability: cha }
+
+classes:
+  - id: fighter
+    name: "전사"
+    description: "무기와 갑옷을 가장 잘 다루는 싸움꾼. 오래 버티고, 한순간에 몰아친다."
+    hitDie: 10
+    saveProficiencies: [str, con]
+    armorProficiencies: [light, medium, heavy, shield]
+    castingAbility: null
+    skillChoices:
+      count: 2
+      from:
+        [
+          acrobatics,
+          animal_handling,
+          athletics,
+          history,
+          insight,
+          intimidation,
+          persuasion,
+          perception,
+          survival,
+        ]
+    expertiseCount: 0
+    spellChoices: null
+    startingItems:
+      - quantity: 1
+        item:
+          name: "사슬 갑옷"
+          description: "쇠고리를 엮은 무거운 갑옷. 움직일 때 소리가 난다."
+          kind: armor
+          armor: { category: heavy, baseAc: 16, dexCap: 0 }
+      - quantity: 1
+        item:
+          name: "대검"
+          description: "두 손으로 휘두르는 큰 검."
+          kind: weapon
+          weapon: { damage: "2d6", ability: str }
+      - quantity: 1
+        item:
+          name: "도리깨"
+          description: "사슬 끝에 쇠뭉치가 달린 한손 무기."
+          kind: weapon
+          weapon: { damage: "1d8", ability: str }
+      - quantity: 8
+        item:
+          name: "투창"
+          description: "던지는 창. 가까이서 찌를 수도 있다."
+          kind: weapon
+          weapon: { damage: "1d6", ability: str }
+      - quantity: 1
+        item:
+          name: "던전 탐험가의 꾸러미"
+          description: "배낭, 마름쇠, 쇠지레, 기름 2병, 식량 10일분, 밧줄, 부싯깃 통, 횃불 10개, 물통이 들어 있다."
+          kind: gear
+      - quantity: 4
+        item: { name: "금화", description: "어디서나 통하는 금화.", kind: gear }
+    subclass: { id: champion, name: "투사", level: 3 }
+    levels:
+      - level: 1
+        resources:
+          - { id: second_wind, name: "재기의 바람", max: 2, recoversOn: short_rest }
+        spellPicks: 0
+        maxSpellLevel: 0
+      - level: 2
+        resources:
+          - { id: second_wind, name: "재기의 바람", max: 2, recoversOn: short_rest }
+          - { id: action_surge, name: "행동 연쇄", max: 1, recoversOn: short_rest }
+        spellPicks: 0
+        maxSpellLevel: 0
+      - level: 3
+        resources:
+          - { id: second_wind, name: "재기의 바람", max: 2, recoversOn: short_rest }
+          - { id: action_surge, name: "행동 연쇄", max: 1, recoversOn: short_rest }
+        spellPicks: 0
+        maxSpellLevel: 0
+    features:
+      - {
+          level: 1,
+          name: "재기의 바람",
+          summary: "숨을 고르고 HP를 1d10 + 전사 레벨만큼 회복한다. 두 번 쓸 수 있다.",
+        }
+      - { level: 2, name: "행동 연쇄", summary: "한 턴에 행동을 한 번 더 한다. 한 번 쓸 수 있다." }
+      - {
+          level: 2,
+          name: "전술적 사고",
+          summary: "재기의 바람을 한 번 써서 능력 판정 하나를 더 쉽게 만든다.",
+        }
+      - {
+          level: 3,
+          name: "투사: 뛰어난 운동 능력",
+          summary: "선제권과 근력(운동) 판정에 유리함을 받는다.",
+        }
+
+  - id: rogue
+    name: "도적"
+    description: "빈틈을 노리는 재주꾼. 숨고, 따고, 속이고, 허를 찔러 크게 벤다."
+    hitDie: 8
+    saveProficiencies: [dex, int]
+    armorProficiencies: [light]
+    castingAbility: null
+    skillChoices:
+      count: 4
+      from:
+        [
+          acrobatics,
+          athletics,
+          deception,
+          insight,
+          intimidation,
+          investigation,
+          perception,
+          persuasion,
+          sleight_of_hand,
+          stealth,
+        ]
+    expertiseCount: 2
+    spellChoices: null
+    startingItems:
+      - quantity: 1
+        item:
+          name: "가죽 갑옷"
+          description: "기름 먹인 가죽으로 만든 가벼운 갑옷."
+          kind: armor
+          armor: { category: light, baseAc: 11, dexCap: null }
+      - quantity: 2
+        item:
+          name: "단검"
+          description: "가볍고 던질 수도 있는 짧은 칼."
+          kind: weapon
+          weapon: { damage: "1d4", ability: finesse }
+      - quantity: 1
+        item:
+          name: "소검"
+          description: "가볍고 빠른 찌르기용 검."
+          kind: weapon
+          weapon: { damage: "1d6", ability: finesse }
+      - quantity: 1
+        item:
+          name: "단궁"
+          description: "두 손으로 쏘는 짧은 활. 화살이 필요하다."
+          kind: weapon
+          weapon: { damage: "1d6", ability: dex }
+      - quantity: 20
+        item: { name: "화살", description: "활에 메겨 쏘는 화살.", kind: gear }
+      - quantity: 1
+        item: { name: "화살통", description: "화살 20개가 들어가는 통.", kind: gear }
+      - quantity: 1
+        item:
+          {
+            name: "도둑 도구",
+            description: "자물쇠를 따고 함정을 푸는 데 쓰는 연장 한 벌.",
+            kind: gear,
+          }
+      - quantity: 1
+        item:
+          name: "밤도둑의 꾸러미"
+          description: "배낭, 쇠구슬, 방울, 양초 10개, 쇠지레, 덮개 등불, 기름 7병, 식량 5일분, 밧줄, 부싯깃 통, 물통이 들어 있다."
+          kind: gear
+      - quantity: 8
+        item: { name: "금화", description: "어디서나 통하는 금화.", kind: gear }
+    subclass: { id: thief, name: "도둑", level: 3 }
+    levels:
+      - { level: 1, resources: [], spellPicks: 0, maxSpellLevel: 0 }
+      - { level: 2, resources: [], spellPicks: 0, maxSpellLevel: 0 }
+      - { level: 3, resources: [], spellPicks: 0, maxSpellLevel: 0 }
+    features:
+      - { level: 1, name: "전문화", summary: "숙련된 기술 둘에 숙련 보너스를 두 배로 받는다." }
+      - {
+          level: 1,
+          name: "암습",
+          summary: "허를 찌른 공격에 피해를 1d6 더한다. 3레벨에는 2d6이 된다.",
+        }
+      - {
+          level: 2,
+          name: "교활한 행동",
+          summary: "행동에 더해 달리기, 물러나기, 숨기 가운데 하나를 함께 한다.",
+        }
+      - {
+          level: 3,
+          name: "도둑: 빠른 손",
+          summary: "행동에 더해 손재주를 부리거나 물건 하나를 함께 쓴다.",
+        }
+      - {
+          level: 3,
+          name: "도둑: 2층 작업",
+          summary: "벽을 수월하게 타고, 뛰어넘기를 민첩으로 한다.",
+        }
+
+  - id: wizard
+    name: "마법사"
+    description: "주문책으로 세상의 이치를 비트는 학자. 몸은 약하지만 주문의 폭이 가장 넓다."
+    hitDie: 6
+    saveProficiencies: [int, wis]
+    armorProficiencies: []
+    castingAbility: int
+    skillChoices:
+      count: 2
+      from: [arcana, history, insight, investigation, medicine, nature, religion]
+    expertiseCount: 0
+    spellChoices: { cantrips: 3, level1: 4 }
+    startingItems:
+      - quantity: 2
+        item:
+          name: "단검"
+          description: "가볍고 던질 수도 있는 짧은 칼."
+          kind: weapon
+          weapon: { damage: "1d4", ability: finesse }
+      - quantity: 1
+        item:
+          name: "육척봉"
+          description: "사람 키만 한 나무 봉. 주문의 매개로도 쓴다."
+          kind: weapon
+          weapon: { damage: "1d6", ability: str }
+      - quantity: 1
+        item: { name: "로브", description: "발목까지 내려오는 긴 겉옷.", kind: gear }
+      - quantity: 1
+        item: { name: "주문책", description: "아는 주문을 적어 둔 가죽 장정의 책.", kind: gear }
+      - quantity: 1
+        item:
+          name: "학자의 꾸러미"
+          description: "배낭, 책, 잉크, 깃펜, 등잔, 기름 10병, 양피지 10장, 부싯깃 통이 들어 있다."
+          kind: gear
+      - quantity: 5
+        item: { name: "금화", description: "어디서나 통하는 금화.", kind: gear }
+    subclass: { id: evoker, name: "방출술사", level: 3 }
+    levels:
+      - level: 1
+        resources:
+          - { id: spell_slot_1, name: "1레벨 주문 슬롯", max: 2, recoversOn: long_rest }
+        spellPicks: 0
+        maxSpellLevel: 1
+      - level: 2
+        resources:
+          - { id: spell_slot_1, name: "1레벨 주문 슬롯", max: 3, recoversOn: long_rest }
+        spellPicks: 1
+        maxSpellLevel: 1
+      - level: 3
+        resources:
+          - { id: spell_slot_1, name: "1레벨 주문 슬롯", max: 4, recoversOn: long_rest }
+          - { id: spell_slot_2, name: "2레벨 주문 슬롯", max: 2, recoversOn: long_rest }
+        spellPicks: 1
+        maxSpellLevel: 2
+    features:
+      - {
+          level: 1,
+          name: "주문 시전",
+          summary: "소마법 3개와 1레벨 주문 4개를 안다. 주문 능력치는 지능이다.",
+        }
+      - { level: 2, name: "새 주문", summary: "주문 슬롯이 늘고 주문을 하나 더 배운다." }
+      - {
+          level: 3,
+          name: "방출술사: 강력한 소마법",
+          summary: "피해를 주는 소마법이 빗나가거나 저항당해도 절반의 피해를 준다.",
+        }
+
+  - id: cleric
+    name: "성직자"
+    description: "신의 힘을 빌려 치유하고 지키는 사제. 갑옷을 입고 앞에 설 수도 있다."
+    hitDie: 8
+    saveProficiencies: [wis, cha]
+    armorProficiencies: [light, medium, shield]
+    castingAbility: wis
+    skillChoices:
+      count: 2
+      from: [history, insight, medicine, persuasion, religion]
+    expertiseCount: 0
+    spellChoices: { cantrips: 3, level1: 4 }
+    startingItems:
+      - quantity: 1
+        item:
+          name: "사슬 셔츠"
+          description: "옷 아래 받쳐 입는 쇠고리 셔츠."
+          kind: armor
+          armor: { category: medium, baseAc: 13, dexCap: 2 }
+      - quantity: 1
+        item:
+          { name: "방패", description: "한 팔에 드는 방패.", kind: shield, shield: { bonus: 2 } }
+      - quantity: 1
+        item:
+          name: "철퇴"
+          description: "묵직한 머리가 달린 한손 둔기."
+          kind: weapon
+          weapon: { damage: "1d6", ability: str }
+      - quantity: 1
+        item: { name: "성표", description: "신앙의 상징. 주문과 신성 변환의 매개다.", kind: gear }
+      - quantity: 1
+        item:
+          name: "사제의 꾸러미"
+          description: "배낭, 담요, 성수, 등잔, 식량 7일분, 로브, 부싯깃 통이 들어 있다."
+          kind: gear
+      - quantity: 7
+        item: { name: "금화", description: "어디서나 통하는 금화.", kind: gear }
+    subclass: { id: life_domain, name: "생명 권역", level: 3 }
+    levels:
+      - level: 1
+        resources:
+          - { id: spell_slot_1, name: "1레벨 주문 슬롯", max: 2, recoversOn: long_rest }
+        spellPicks: 0
+        maxSpellLevel: 1
+      - level: 2
+        resources:
+          - { id: spell_slot_1, name: "1레벨 주문 슬롯", max: 3, recoversOn: long_rest }
+          - { id: channel_divinity, name: "신성 변환", max: 2, recoversOn: short_rest }
+        spellPicks: 1
+        maxSpellLevel: 1
+      - level: 3
+        resources:
+          - { id: spell_slot_1, name: "1레벨 주문 슬롯", max: 4, recoversOn: long_rest }
+          - { id: spell_slot_2, name: "2레벨 주문 슬롯", max: 2, recoversOn: long_rest }
+          - { id: channel_divinity, name: "신성 변환", max: 2, recoversOn: short_rest }
+        spellPicks: 1
+        maxSpellLevel: 2
+    features:
+      - {
+          level: 1,
+          name: "주문 시전",
+          summary: "소마법 3개와 1레벨 주문 4개를 안다. 주문 능력치는 지혜다.",
+        }
+      - {
+          level: 2,
+          name: "신성 변환",
+          summary: "신성한 불꽃으로 치유하거나 해치고, 언데드를 물리친다. 두 번 쓸 수 있다.",
+        }
+      - {
+          level: 3,
+          name: "생명 권역: 생명의 사도",
+          summary: "주문 슬롯으로 하는 치유가 2 + 슬롯 단계만큼 더 회복시킨다.",
+        }
+      - {
+          level: 3,
+          name: "생명 권역: 생명 보존",
+          summary: "신성 변환을 써서 크게 다친 이들에게 HP를 나누어 준다.",
+        }
+
+backgrounds:
+  - id: acolyte
+    name: "복사"
+    description: "신전에서 의식을 돕고 기도를 배우며 자랐다."
+    skillProficiencies: [insight, religion]
+    abilityOptions: [int, wis, cha]
+    startingItems:
+      - quantity: 1
+        item: { name: "기도서", description: "기도문을 모은 책.", kind: gear }
+      - quantity: 1
+        item: { name: "성표", description: "신앙의 상징. 주문과 신성 변환의 매개다.", kind: gear }
+      - quantity: 10
+        item: { name: "양피지", description: "글을 쓸 수 있는 양피지 한 장.", kind: gear }
+      - quantity: 1
+        item: { name: "로브", description: "발목까지 내려오는 긴 겉옷.", kind: gear }
+      - quantity: 8
+        item: { name: "금화", description: "어디서나 통하는 금화.", kind: gear }
+
+  - id: criminal
+    name: "범죄자"
+    description: "뒷골목에서 훔치고 숨으며 먹고살았다."
+    skillProficiencies: [sleight_of_hand, stealth]
+    abilityOptions: [dex, con, int]
+    startingItems:
+      - quantity: 2
+        item:
+          name: "단검"
+          description: "가볍고 던질 수도 있는 짧은 칼."
+          kind: weapon
+          weapon: { damage: "1d4", ability: finesse }
+      - quantity: 1
+        item:
+          {
+            name: "쇠지레",
+            description: "틈에 끼워 젖히는 쇠막대. 지렛대로 쓸 수 있는 근력 판정에 유리함을 준다.",
+            kind: gear,
+          }
+      - quantity: 2
+        item: { name: "주머니", description: "허리에 차는 작은 주머니.", kind: gear }
+      - quantity: 1
+        item: { name: "여행자 복장", description: "먼 길에 맞는 튼튼한 옷.", kind: gear }
+      - quantity: 16
+        item: { name: "금화", description: "어디서나 통하는 금화.", kind: gear }
+
+  - id: sage
+    name: "현자"
+    description: "서고와 두루마리 사이에서 세월을 보냈다."
+    skillProficiencies: [arcana, history]
+    abilityOptions: [con, int, wis]
+    startingItems:
+      - quantity: 1
+        item:
+          name: "육척봉"
+          description: "사람 키만 한 나무 봉. 주문의 매개로도 쓴다."
+          kind: weapon
+          weapon: { damage: "1d6", ability: str }
+      - quantity: 1
+        item: { name: "역사책", description: "지난 시대의 일을 적은 책.", kind: gear }
+      - quantity: 8
+        item: { name: "양피지", description: "글을 쓸 수 있는 양피지 한 장.", kind: gear }
+      - quantity: 1
+        item: { name: "로브", description: "발목까지 내려오는 긴 겉옷.", kind: gear }
+      - quantity: 8
+        item: { name: "금화", description: "어디서나 통하는 금화.", kind: gear }
+
+  - id: soldier
+    name: "병사"
+    description: "군대에서 싸우는 법과 버티는 법을 배웠다."
+    skillProficiencies: [athletics, intimidation]
+    abilityOptions: [str, dex, con]
+    startingItems:
+      - quantity: 1
+        item:
+          name: "창"
+          description: "찌르고 던질 수 있는 창."
+          kind: weapon
+          weapon: { damage: "1d6", ability: str }
+      - quantity: 1
+        item:
+          name: "단궁"
+          description: "두 손으로 쏘는 짧은 활. 화살이 필요하다."
+          kind: weapon
+          weapon: { damage: "1d6", ability: dex }
+      - quantity: 20
+        item: { name: "화살", description: "활에 메겨 쏘는 화살.", kind: gear }
+      - quantity: 1
+        item: { name: "화살통", description: "화살 20개가 들어가는 통.", kind: gear }
+      - quantity: 1
+        item:
+          {
+            name: "치료 도구",
+            description: "붕대와 고약이 든 가죽 주머니. 열 번 쓸 수 있다.",
+            kind: gear,
+          }
+      - quantity: 1
+        item: { name: "여행자 복장", description: "먼 길에 맞는 튼튼한 옷.", kind: gear }
+      - quantity: 14
+        item: { name: "금화", description: "어디서나 통하는 금화.", kind: gear }
+
+# 마법사와 성직자의 소마법, 1레벨 주문, 2레벨 주문 전부 (SRD 5.2.1).
+spells:
+  - id: thaumaturgy
+    name: "기적술"
+    level: 0
+    classIds: [cleric]
+    description: "목소리를 울리거나 땅을 떨게 하는 등 작은 이적을 일으킨다."
+  - id: chill_touch
+    name: "냉기의 손길"
+    level: 0
+    classIds: [wizard]
+    description: "무덤의 한기로 적을 만져 피해를 주고 잠시 회복을 막는다."
+  - id: poison_spray
+    name: "독 분사"
+    level: 0
+    classIds: [wizard]
+    description: "가까운 적에게 독 안개를 뿜는다."
+  - id: mage_hand
+    name: "마법사의 손"
+    level: 0
+    classIds: [wizard]
+    description: "떠다니는 유령 손을 만들어 멀리 있는 물건을 다룬다."
+  - id: light
+    name: "빛"
+    level: 0
+    classIds: [wizard, cleric]
+    description: "손을 댄 물체가 횃불처럼 주변을 밝히게 한다."
+  - id: acid_splash
+    name: "산성 물보라"
+    level: 0
+    classIds: [wizard]
+    description: "산성 방울을 터뜨려 좁은 범위의 적들에게 산성 피해를 준다."
+  - id: ray_of_frost
+    name: "서리 광선"
+    level: 0
+    classIds: [wizard]
+    description: "차가운 광선을 쏘아 피해를 주고 적의 발을 느리게 한다."
+  - id: mending
+    name: "수리"
+    level: 0
+    classIds: [wizard, cleric]
+    description: "부러지거나 찢어진 물건의 한 곳을 감쪽같이 고친다."
+  - id: sacred_flame
+    name: "신성한 불꽃"
+    level: 0
+    classIds: [cleric]
+    description: "하늘에서 불꽃 같은 빛을 내려 적을 태운다."
+  - id: prestidigitation
+    name: "요술"
+    level: 0
+    classIds: [wizard]
+    description: "불꽃을 튀기거나 불을 켜고 물건을 닦는 등 자잘한 마법 재주를 부린다."
+  - id: elementalism
+    name: "원소술"
+    level: 0
+    classIds: [wizard]
+    description: "바람, 흙, 불, 물을 조금 다뤄 작고 해롭지 않은 효과를 낸다."
+  - id: guidance
+    name: "인도"
+    level: 0
+    classIds: [cleric]
+    description: "대상이 고른 기술을 쓸 때 판정에 작은 도움을 준다."
+  - id: resistance
+    name: "저항"
+    level: 0
+    classIds: [cleric]
+    description: "손을 댄 생물이 고른 한 종류의 피해를 조금 덜 받게 한다."
+  - id: shocking_grasp
+    name: "전격의 손아귀"
+    level: 0
+    classIds: [wizard]
+    description: "손에서 번개를 일으켜 닿은 적을 감전시킨다."
+  - id: message
+    name: "전언"
+    level: 0
+    classIds: [wizard]
+    description: "멀리 있는 한 사람에게만 들리는 속삭임을 주고받는다."
+  - id: spare_the_dying
+    name: "죽음 유예"
+    level: 0
+    classIds: [cleric]
+    description: "쓰러져 죽어가는 생물의 숨을 붙들어 안정시킨다."
+  - id: true_strike
+    name: "진실의 일격"
+    level: 0
+    classIds: [wizard]
+    description: "마법의 통찰에 이끌려 손에 든 무기로 정확한 일격을 가한다."
+  - id: dancing_lights
+    name: "춤추는 빛"
+    level: 0
+    classIds: [wizard]
+    description: "떠다니는 작은 빛을 여럿 만들어 원하는 곳으로 움직인다."
+  - id: minor_illusion
+    name: "하급 환영"
+    level: 0
+    classIds: [wizard]
+    description: "가짜 소리나 작은 물체의 환영을 만들어 남을 속인다."
+  - id: fire_bolt
+    name: "화염 화살"
+    level: 0
+    classIds: [wizard]
+    description: "불덩이를 던져 멀리 있는 적이나 물체를 태운다."
+  - id: false_life
+    name: "거짓 생명"
+    level: 1
+    classIds: [wizard]
+    description: "사령술의 힘으로 자신에게 임시 체력을 두른다."
+  - id: alarm
+    name: "경보"
+    level: 1
+    classIds: [wizard]
+    description: "문이나 구역에 침입자가 닿으면 알려 주는 경보를 걸어 둔다."
+  - id: grease
+    name: "기름칠"
+    level: 1
+    classIds: [wizard]
+    description: "바닥을 미끄러운 기름으로 덮어 적들을 넘어뜨린다."
+  - id: feather_fall
+    name: "깃털 낙하"
+    level: 1
+    classIds: [wizard]
+    description: "떨어지는 이들을 깃털처럼 천천히 내려앉게 해 낙하 피해를 막는다."
+  - id: hideous_laughter
+    name: "끔찍한 웃음"
+    level: 1
+    classIds: [wizard]
+    description: "적이 웃음을 참지 못하고 쓰러져 아무것도 못 하게 만든다."
+  - id: jump
+    name: "도약"
+    level: 1
+    classIds: [wizard]
+    description: "손을 댄 생물이 아주 멀리 뛰어오를 수 있게 한다."
+  - id: detect_poison_and_disease
+    name: "독과 질병 탐지"
+    level: 1
+    classIds: [cleric]
+    description: "주변의 독, 독을 가진 생물, 마법적 전염병을 감지한다."
+  - id: mage_armor
+    name: "마법 갑옷"
+    level: 1
+    classIds: [wizard]
+    description: "갑옷을 입지 않은 생물을 보이지 않는 마법의 힘으로 감싸 지킨다."
+  - id: detect_magic
+    name: "마법 탐지"
+    level: 1
+    classIds: [wizard, cleric]
+    description: "주변에 마법이 있는지 감지하고 그 종류를 알아낸다."
+  - id: magic_missile
+    name: "마법 화살"
+    level: 1
+    classIds: [wizard]
+    description: "빗나가지 않는 마법 화살 세 발을 쏜다."
+  - id: command
+    name: "명령"
+    level: 1
+    classIds: [cleric]
+    description: "한 단어로 명령해 적이 다음 턴에 그대로 따르게 한다."
+  - id: silent_image
+    name: "무음 영상"
+    level: 1
+    classIds: [wizard]
+    description: "소리 없는 큰 환영을 만들어 움직이며 남을 속인다."
+  - id: create_or_destroy_water
+    name: "물 생성/소멸"
+    level: 1
+    classIds: [cleric]
+    description: "깨끗한 물이나 비를 만들거나, 물과 안개를 없앤다."
+  - id: shield
+    name: "방패"
+    level: 1
+    classIds: [wizard]
+    description: "공격을 받는 순간 보이지 않는 마법 방벽을 세워 막아낸다."
+  - id: unseen_servant
+    name: "보이지 않는 하인"
+    level: 1
+    classIds: [wizard]
+    description: "보이지 않는 하인을 불러 간단한 심부름과 잡일을 시킨다."
+  - id: floating_disk
+    name: "부유 원반"
+    level: 1
+    classIds: [wizard]
+    description: "짐을 싣고 자신을 따라다니는 떠 있는 역장 원반을 만든다."
+  - id: burning_hands
+    name: "불타는 손길"
+    level: 1
+    classIds: [wizard]
+    description: "손에서 부채꼴로 불길을 뿜어 앞에 있는 적들을 태운다."
+  - id: find_familiar
+    name: "사역마 소환"
+    level: 1
+    classIds: [wizard]
+    description: "작은 동물 모습의 영혼을 사역마로 불러 정찰과 심부름을 시킨다."
+  - id: inflict_wounds
+    name: "상처 유발"
+    level: 1
+    classIds: [cleric]
+    description: "손을 댄 생물에게 죽음의 기운을 흘려 넣어 큰 피해를 준다."
+  - id: cure_wounds
+    name: "상처 치료"
+    level: 1
+    classIds: [cleric]
+    description: "손을 대어 대상의 상처를 치유한다."
+  - id: color_spray
+    name: "색 분사"
+    level: 1
+    classIds: [wizard]
+    description: "눈부신 색색의 빛을 뿜어 앞에 있는 적들의 눈을 잠시 멀게 한다."
+  - id: detect_evil_and_good
+    name: "선악 탐지"
+    level: 1
+    classIds: [cleric]
+    description: "주변에 있는 이계의 존재나 언데드의 위치를 감지한다."
+  - id: protection_from_evil_and_good
+    name: "선악으로부터의 보호"
+    level: 1
+    classIds: [wizard, cleric]
+    description: "악마나 언데드 같은 이계의 존재로부터 한 생물을 지킨다."
+  - id: sanctuary
+    name: "성역"
+    level: 1
+    classIds: [cleric]
+    description: "한 생물을 보호해 적이 그를 직접 공격하기 어렵게 만든다."
+  - id: sleep
+    name: "수면"
+    level: 1
+    classIds: [wizard]
+    description: "한 구역의 생물들을 마법의 잠에 빠뜨린다."
+  - id: identify
+    name: "식별"
+    level: 1
+    classIds: [wizard]
+    description: "마법 물건의 성질과 쓰는 법, 걸려 있는 주문을 알아낸다."
+  - id: longstrider
+    name: "신속 보행"
+    level: 1
+    classIds: [wizard]
+    description: "손을 댄 생물의 걸음을 빠르게 한다."
+  - id: expeditious_retreat
+    name: "신속한 후퇴"
+    level: 1
+    classIds: [wizard]
+    description: "매 턴 훨씬 더 멀리 달릴 수 있게 된다."
+  - id: shield_of_faith
+    name: "신앙의 방패"
+    level: 1
+    classIds: [cleric]
+    description: "빛나는 보호막으로 한 생물을 감싸 공격에 덜 맞게 한다."
+  - id: fog_cloud
+    name: "안개 구름"
+    level: 1
+    classIds: [wizard]
+    description: "짙은 안개를 피워 한 구역의 시야를 가린다."
+  - id: comprehend_languages
+    name: "언어 이해"
+    level: 1
+    classIds: [wizard]
+    description: "듣거나 읽는 모든 언어의 뜻을 한동안 이해한다."
+  - id: ice_knife
+    name: "얼음 칼날"
+    level: 1
+    classIds: [wizard]
+    description: "얼음 조각을 던져 찌른 뒤 폭발시켜 주변까지 얼린다."
+  - id: chromatic_orb
+    name: "오색 구체"
+    level: 1
+    classIds: [wizard]
+    description: "원하는 속성의 에너지 구체를 던져 큰 피해를 준다."
+  - id: purify_food_and_drink
+    name: "음식과 물 정화"
+    level: 1
+    classIds: [cleric]
+    description: "상하거나 독이 든 음식과 음료를 깨끗하게 만든다."
+  - id: charm_person
+    name: "인간형 매혹"
+    level: 1
+    classIds: [wizard]
+    description: "사람 하나를 매혹해 한동안 자신에게 우호적으로 만든다."
+  - id: guiding_bolt
+    name: "인도하는 화살"
+    level: 1
+    classIds: [cleric]
+    description: "빛의 화살로 적을 맞혀 피해를 주고 다음 공격이 잘 맞게 한다."
+  - id: disguise_self
+    name: "자기 위장"
+    level: 1
+    classIds: [wizard]
+    description: "환영으로 자신의 겉모습과 옷차림을 다르게 보이게 한다."
+  - id: bane
+    name: "재앙"
+    level: 1
+    classIds: [cleric]
+    description: "적 여럿에게 저주를 걸어 공격과 내성 굴림을 약하게 만든다."
+  - id: ray_of_sickness
+    name: "질병 광선"
+    level: 1
+    classIds: [wizard]
+    description: "역겨운 녹색 광선을 쏘아 피해를 주고 적을 중독시킨다."
+  - id: thunderwave
+    name: "천둥파"
+    level: 1
+    classIds: [wizard]
+    description: "몸에서 천둥의 파동을 터뜨려 주변의 적을 다치게 하고 밀어낸다."
+  - id: bless
+    name: "축복"
+    level: 1
+    classIds: [cleric]
+    description: "아군 여럿을 축복해 공격과 내성 굴림을 더 잘하게 한다."
+  - id: healing_word
+    name: "치유의 단어"
+    level: 1
+    classIds: [cleric]
+    description: "멀리 있는 아군을 말 한마디로 빠르게 치유한다."
+  - id: illusory_script
+    name: "환영 문자"
+    level: 1
+    classIds: [wizard]
+    description: "글에 환영을 입혀 지정한 이들만 본래 내용을 읽을 수 있게 한다."
+  - id: calm_emotions
+    name: "감정 진정"
+    level: 2
+    classIds: [cleric]
+    description: "한 무리의 사람들을 진정시켜 공포와 매혹을 누르거나 적의를 가라앉힌다."
+  - id: spider_climb
+    name: "거미 등반"
+    level: 2
+    classIds: [wizard]
+    description: "손을 댄 생물이 거미처럼 벽과 천장을 타고 다니게 한다."
+  - id: web
+    name: "거미줄"
+    level: 2
+    classIds: [wizard]
+    description: "끈적한 거미줄로 한 구역을 채워 지나가는 적을 옭아맨다."
+  - id: mirror_image
+    name: "거울 분신"
+    level: 2
+    classIds: [wizard]
+    description: "자신의 환영 분신 셋을 만들어 적의 공격을 대신 맞게 한다."
+  - id: levitate
+    name: "공중 부양"
+    level: 2
+    classIds: [wizard]
+    description: "생물이나 물체 하나를 공중으로 띄워 올린다."
+  - id: blindness_deafness
+    name: "눈멂/귀먹음"
+    level: 2
+    classIds: [wizard, cleric]
+    description: "적 하나의 눈을 멀게 하거나 귀를 먹게 한다."
+  - id: enhance_ability
+    name: "능력 강화"
+    level: 2
+    classIds: [wizard, cleric]
+    description: "대상의 능력치 하나를 북돋아 관련 판정을 더 잘하게 한다."
+  - id: protection_from_poison
+    name: "독으로부터의 보호"
+    level: 2
+    classIds: [cleric]
+    description: "손을 댄 생물의 독을 없애고 한동안 독에 강하게 만든다."
+  - id: gust_of_wind
+    name: "돌풍"
+    level: 2
+    classIds: [wizard]
+    description: "강한 바람을 일직선으로 불어 적들을 밀어내고 접근을 막는다."
+  - id: magic_weapon
+    name: "마법 무기"
+    level: 2
+    classIds: [wizard]
+    description: "평범한 무기에 마력을 불어넣어 더 잘 맞고 더 아프게 한다."
+  - id: magic_mouth
+    name: "마법의 입"
+    level: 2
+    classIds: [wizard]
+    description: "물체에 전언을 심어 정한 조건이 되면 소리 내어 말하게 한다."
+  - id: locate_object
+    name: "물체 탐지"
+    level: 2
+    classIds: [wizard, cleric]
+    description: "찾고 싶은 물체가 가까이 있으면 그 방향을 느낀다."
+  - id: rope_trick
+    name: "밧줄 속임수"
+    level: 2
+    classIds: [wizard]
+    description: "밧줄을 타고 올라가 숨을 수 있는 보이지 않는 공간을 만든다."
+  - id: shatter
+    name: "분쇄"
+    level: 2
+    classIds: [wizard]
+    description: "귀를 찢는 굉음을 터뜨려 주변의 생물과 물건을 부순다."
+  - id: arcane_lock
+    name: "비전 자물쇠"
+    level: 2
+    classIds: [wizard]
+    description: "문이나 상자를 마법으로 잠가 보통 수단으로는 열 수 없게 한다."
+  - id: arcanists_magic_aura
+    name: "비전술사의 마법 오라"
+    level: 2
+    classIds: [wizard]
+    description: "생물나 물체에 환영을 씌워 마법 탐지가 다르게 읽도록 속인다."
+  - id: acid_arrow
+    name: "산성 화살"
+    level: 2
+    classIds: [wizard]
+    description: "산성 화살을 쏘아 맞은 대상에게 지속되는 산성 피해를 준다."
+  - id: detect_thoughts
+    name: "생각 탐지"
+    level: 2
+    classIds: [wizard]
+    description: "주변에 생각하는 존재가 있는지 느끼고 그 속마음을 읽는다."
+  - id: ray_of_enfeeblement
+    name: "쇠약 광선"
+    level: 2
+    classIds: [wizard]
+    description: "기운을 빼앗는 광선으로 적의 힘과 공격을 약하게 만든다."
+  - id: warding_bond
+    name: "수호의 유대"
+    level: 2
+    classIds: [cleric]
+    description: "동료와 유대를 맺어 그를 지키는 대신 그가 받는 피해를 함께 받는다."
+  - id: misty_step
+    name: "안개 걸음"
+    level: 2
+    classIds: [wizard]
+    description: "은빛 안개에 휩싸여 눈에 보이는 가까운 곳으로 순간이동한다."
+  - id: suggestion
+    name: "암시"
+    level: 2
+    classIds: [wizard]
+    description: "그럴듯한 제안 한마디로 상대가 그대로 행동하게 만든다."
+  - id: darkvision
+    name: "암시야"
+    level: 2
+    classIds: [wizard]
+    description: "대상에게 어둠 속에서도 볼 수 있는 눈을 준다."
+  - id: darkness
+    name: "어둠"
+    level: 2
+    classIds: [wizard]
+    description: "암시야로도 꿰뚫어 볼 수 없는 마법의 어둠으로 한 구역을 덮는다."
+  - id: continual_flame
+    name: "영속의 불꽃"
+    level: 2
+    classIds: [wizard, cleric]
+    description: "물체에 열이 없고 꺼지지 않는 마법의 불꽃을 붙여 주변을 밝힌다."
+  - id: spiritual_weapon
+    name: "영체 무기"
+    level: 2
+    classIds: [cleric]
+    description: "떠다니는 영적인 무기를 불러내 적을 거듭 공격하게 한다."
+  - id: dragons_breath
+    name: "용의 숨결"
+    level: 2
+    classIds: [wizard]
+    description: "대상이 용처럼 원하는 속성의 숨결을 내뿜을 수 있게 한다."
+  - id: aid
+    name: "원조"
+    level: 2
+    classIds: [cleric]
+    description: "아군 여럿의 최대 체력과 현재 체력을 오랫동안 높여 준다."
+  - id: hold_person
+    name: "인간형 포박"
+    level: 2
+    classIds: [wizard, cleric]
+    description: "사람 하나를 마비시켜 꼼짝 못 하게 한다."
+  - id: alter_self
+    name: "자기 변형"
+    level: 2
+    classIds: [wizard]
+    description: "자신의 몸을 바꿔 물속에서 숨 쉬거나 외모를 바꾸거나 자연 무기를 얻는다."
+  - id: knock
+    name: "자물쇠 열기"
+    level: 2
+    classIds: [wizard]
+    description: "잠기거나 막힌 문, 상자, 자물쇠를 마법으로 연다."
+  - id: scorching_ray
+    name: "작열 광선"
+    level: 2
+    classIds: [wizard]
+    description: "불타는 광선 세 줄기를 한 적이나 여러 적에게 쏜다."
+  - id: augury
+    name: "점술"
+    level: 2
+    classIds: [wizard, cleric]
+    description: "곧 하려는 행동이 좋은 결과를 낳을지 나쁜 결과를 낳을지 징조를 받는다."
+  - id: mind_spike
+    name: "정신 쐐기"
+    level: 2
+    classIds: [wizard]
+    description: "적의 정신을 꿰뚫어 피해를 주고 그 위치를 계속 파악한다."
+  - id: zone_of_truth
+    name: "진실의 공간"
+    level: 2
+    classIds: [cleric]
+    description: "한 구역 안에서는 누구도 일부러 거짓말을 하지 못하게 한다."
+  - id: prayer_of_healing
+    name: "치유의 기도"
+    level: 2
+    classIds: [cleric]
+    description: "긴 기도로 여러 동료를 쉬게 하고 상처를 낫게 한다."
+  - id: silence
+    name: "침묵"
+    level: 2
+    classIds: [cleric]
+    description: "한 구역의 모든 소리를 없애 말과 주문 영창을 막는다."
+  - id: see_invisibility
+    name: "투명체 감지"
+    level: 2
+    classIds: [wizard]
+    description: "보이지 않는 생물과 물체를 볼 수 있게 된다."
+  - id: invisibility
+    name: "투명화"
+    level: 2
+    classIds: [wizard]
+    description: "손을 댄 생물을 보이지 않게 만든다."
+  - id: gentle_repose
+    name: "평온한 안식"
+    level: 2
+    classIds: [wizard, cleric]
+    description: "시신이 썩지 않게 보존하고 언데드가 되지 못하게 막는다."
+  - id: lesser_restoration
+    name: "하급 회복"
+    level: 2
+    classIds: [cleric]
+    description: "손을 댄 생물을 괴롭히는 나쁜 상태 하나를 없앤다."
+  - id: find_traps
+    name: "함정 탐지"
+    level: 2
+    classIds: [cleric]
+    description: "시야 안에 함정이 있는지와 그 위험의 성질을 알아낸다."
+  - id: flaming_sphere
+    name: "화염 구체"
+    level: 2
+    classIds: [wizard]
+    description: "굴러다니는 불덩이를 만들어 가까이 있는 적들을 태운다."
+  - id: enlarge_reduce
+    name: "확대/축소"
+    level: 2
+    classIds: [wizard]
+    description: "생물나 물체를 한 단계 크게 하거나 작게 만든다."
+  - id: blur
+    name: "흐릿함"
+    level: 2
+    classIds: [wizard]
+    description: "몸이 흐릿하게 보여 적이 자신을 맞히기 어려워진다."

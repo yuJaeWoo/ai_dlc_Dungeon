@@ -1,0 +1,30 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# 환경 변수. 예시 파일만 커밋한다
+.env
+.env.*
+!.env.example
+
+.DS_Store
+
+# Prisma가 만드는 클라이언트와 SQLite 파일
+api/src/generated/
+*.db
+*.db-wal
+*.db-shm
+api/data/
+
+# 예시 대화 묶음을 돌린 결과
+api/evals/results/
+
+# Next.js와 브라우저 테스트가 만드는 것
+.next/
+web/next-env.d.ts
+web/test-results/
+web/playwright-report/
+
+# 개인 도구 설정
+.claude/
