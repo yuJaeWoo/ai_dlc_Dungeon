@@ -139,8 +139,12 @@ describe("API의 모양 검사", () => {
     expect(parsed).toEqual({ ok: true, output: { ruling: plain, narrationHint: "문은 낡았다." } });
   });
 
-  it("A-ADJ-6: narrationHint는 300자 이하여야 한다", () => {
-    expect(parseAdjudicatorOutput({ ruling: plain, narrationHint: "가".repeat(301) }).ok).toBe(
+  it("A-ADJ-6: narrationHint는 300자를 조금 넘어도 받고, 두 배(600자)를 넘으면 돌려보낸다", () => {
+    // 실제 LLM은 글자 수를 정확히 맞추지 못한다. 조금 넘었다고 판정 전체를 다시 묻지 않는다
+    expect(parseAdjudicatorOutput({ ruling: plain, narrationHint: "가".repeat(320) }).ok).toBe(
+      true,
+    );
+    expect(parseAdjudicatorOutput({ ruling: plain, narrationHint: "가".repeat(601) }).ok).toBe(
       false,
     );
     expect(parseAdjudicatorOutput({ ruling: plain, narrationHint: "" }).ok).toBe(false);

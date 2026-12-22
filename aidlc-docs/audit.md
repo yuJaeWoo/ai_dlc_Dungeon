@@ -648,3 +648,20 @@
 **Context**: After workflow completion - first commit since c61570d, first push of dev
 
 ---
+## Post-workflow: connecting the real Claude API
+**Timestamp**: 2026-12-22T07:30:00Z
+**User Input**: "이제 실제 api를 연결할건데 ㅇ어떤 키를 넣어야하지?" / "그럼 실제 키를 넣는 방법을 나한테 순차적으로 알려줘.
+클로드 api 는 사용중이야" / "지금 키를 받았는데.
+이걸 어떻게 하는건데?" / "3000번 시작 안한것같은데" / "event: turn_failed
+data: {"type":"turn_failed","reason":"internal","retry":"resend_action"}"
+**AI Response**: "Explained the Anthropic API key and the two ways to supply it; created .env from .env.example with DEV_ENV_API_KEY=true and DEV_FAKE_LLM=false (the user pasted the key themselves; its value was never read or printed). Fixed scripts/dev.mjs so an outer PORT no longer moves the API server onto the web port (API_PORT/WEB_PORT instead). Diagnosed the failed turn: the real API rejected the adjudicator output schema with 400 'The compiled grammar is too large' (reproduced with a 16-token probe; variants without descriptions, ad-hoc item spec, optional fields or branch operations were rejected too). Changed api/src/llm/anthropic-llm-client.ts to drop output_config.format and send the schema as the first system block, with tolerant JSON extraction; relaxed the narrationHint hard limit to 600 (model is still told 300) after the first real turn was re-asked for a ~310-character hint. Verified one real turn end to end in the browser (adjudicator claude-opus-5-5, narrator claude-sonnet-5-5, prompt cache read 44,945 tokens). api tests pass. Recorded in nfr-design-patterns.md AP-8 and api code-summary.md. Not committed."
+**Context**: After workflow completion - first real LLM integration
+
+---
+## Post-workflow: commit and push the real-API fixes
+**Timestamp**: 2026-12-22T07:45:00Z
+**User Input**: "커밋하고 푸시"
+**AI Response**: "Committed the adjudicator output change, the narrationHint limit, the dev.mjs port fix and the related docs on dev and pushed to origin/dev."
+**Context**: After workflow completion
+
+---

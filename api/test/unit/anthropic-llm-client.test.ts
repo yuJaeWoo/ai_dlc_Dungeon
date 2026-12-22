@@ -131,14 +131,20 @@ describe("AnthropicLlmClient.adjudicate", () => {
       model: "claude-opus-5-5",
       max_tokens: 8000,
       stream: true,
-      output_config: { effort: "medium", format: { type: "json_schema", schema: SCHEMA } },
+      output_config: { effort: "medium" },
     });
+    // 구조화된 출력은 쓰지 않는다(실제 API가 판정 스키마의 문법이 너무 크다고 거부했다).
+    // 스키마는 지시문의 맨 앞에 글로 간다
+    expect(call.body?.["output_config"]).not.toHaveProperty("format");
+    const system = call.body?.["system"] as { text: string }[];
+    expect(system[0]?.text).toContain(JSON.stringify(SCHEMA));
+    expect(system[1]?.text).toBe("지시문");
     // 생각하기, 도구, 강제 선택을 지정하지 않는다
     expect(call.body).not.toHaveProperty("thinking");
     expect(call.body).not.toHaveProperty("tools");
     expect(call.body).not.toHaveProperty("tool_choice");
     // 재사용 지점은 표시한 조각에만 붙는다 (AP-9)
-    expect(call.body?.["system"]).toEqual([
+    expect(system.slice(1)).toEqual([
       { type: "text", text: "지시문" },
       { type: "text", text: "룰", cache_control: { type: "ephemeral" } },
     ]);
@@ -151,6 +157,14 @@ describe("AnthropicLlmClient.adjudicate", () => {
         ],
       },
     ]);
+  });
+
+  it("AP-8: 답에 코드 울타리나 앞뒤의 글이 붙어 와도 JSON 객체만 읽는다", async () => {
+    const { client } = clientWith(() =>
+      messageStream('판정입니다.\n```json\n{"a":{"b":1}}\n```', "end_turn"),
+    );
+    const result = await client.adjudicate({ ...REQUEST, outputSchema: SCHEMA }, { apiKey: "k" });
+    expect(result).toMatchObject({ ok: true, value: { a: { b: 1 } } });
   });
 
   it.each([

@@ -2,6 +2,7 @@
 //
 // - 요청마다 방문자의 키로 클라이언트를 만든다. 환경의 자격 증명을 읽지 않는다 (AP-15).
 // - SDK의 오류는 종류로만 바꿔 돌려준다. 원래의 오류 객체에는 요청 헤더가 들어 있을 수 있어 버린다.
+// - 판정의 출력 모양은 구조화된 출력이 아니라 지시문의 글로 준다 (outputInstruction 참고).
 // - 생각하기는 지정하지 않는다. 판정자의 모델은 끌 수 없고, 깊이는 effort로만 정한다 (AP-6).
 
 import Anthropic from "@anthropic-ai/sdk";
@@ -26,6 +27,29 @@ function toBlocks(blocks: readonly PromptBlock[]): Anthropic.TextBlockParam[] {
       ? { type: "text", text: block.text, cache_control: { type: "ephemeral" } }
       : { type: "text", text: block.text },
   );
+}
+
+/**
+ * 판정의 출력 형식을 글로 알린다.
+ * 구조화된 출력(output_config.format)은 쓰지 않는다: 판정의 스키마(연산 13종과 판정 4종의 합집합)를
+ * 실제 API가 "compiled grammar is too large"로 거부했다. 모양은 받은 뒤에 Zod와 엔진이 검사하고,
+ * 맞지 않으면 위반을 붙여 한 번 다시 묻는다 (AP-8, A-TURN-5).
+ */
+export function outputInstruction(schema: Record<string, unknown>): string {
+  return [
+    "# 출력 형식",
+    "답은 아래 JSON Schema에 맞는 JSON 객체 하나뿐이다. 객체 앞뒤에 설명, 인사, 코드 울타리(```)를 붙이지 않는다.",
+    "스키마에 없는 필드를 넣지 않는다. 선택 필드는 쓸 일이 없으면 아예 빼고, null이나 빈 문자열로 채우지 않는다.",
+    "",
+    JSON.stringify(schema),
+  ].join("\n");
+}
+
+/** 답에서 JSON 객체를 꺼낸다. 코드 울타리나 앞뒤의 글이 붙어 왔어도 객체만 읽는다. */
+export function extractJson(text: string): string {
+  const start = text.indexOf("{");
+  const end = text.lastIndexOf("}");
+  return start >= 0 && end > start ? text.slice(start, end + 1) : text;
 }
 
 /** SDK의 오류를 종류로 바꾼다 (AP-5). 글자 맞추기가 아니라 클래스와 상태 코드로 나눈다. */
@@ -86,12 +110,13 @@ export class AnthropicLlmClient implements LlmClient {
           {
             model,
             max_tokens: this.config.llm.adjudicatorMaxTokens,
-            system: toBlocks(request.system),
+            // 스키마는 지시문의 맨 앞에 글로 준다. 늘 같은 글이라 재사용 지점 앞에 놓인다 (AP-9)
+            system: [
+              { type: "text", text: outputInstruction(request.outputSchema) },
+              ...toBlocks(request.system),
+            ],
             messages: [{ role: "user", content: toBlocks(request.user) }],
-            output_config: {
-              effort: "medium",
-              format: { type: "json_schema", schema: request.outputSchema },
-            },
+            output_config: { effort: "medium" },
           },
           { signal: options.signal },
         )
@@ -110,7 +135,7 @@ export class AnthropicLlmClient implements LlmClient {
       .map((block) => block.text)
       .join("");
     try {
-      return { ok: true, value: JSON.parse(text) as unknown, usage };
+      return { ok: true, value: JSON.parse(extractJson(text)) as unknown, usage };
     } catch {
       return { ok: false, failure: "malformed", usage };
     }

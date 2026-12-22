@@ -336,10 +336,15 @@ export const ADJUDICATOR_OUTPUT_JSON_SCHEMA: Json = {
   $defs: { operation },
 };
 
+/** narrationHint를 받아 주는 길이의 끝. 알려 주는 길이(300자)의 두 배다 */
+export const NARRATION_HINT_HARD_LIMIT = 600;
+
 /** API의 모양 검사. 판정의 내용은 엔진이 다시 검사한다 */
 export const adjudicatorOutputSchema = z.strictObject({
   ruling: rulingSchema,
-  narrationHint: z.string().min(1).max(300),
+  // LLM에게는 300자 이하로 쓰라고 한다. 글자 수를 정확히 맞추지는 못하므로 조금 넘은 것으로
+  // 판정 전체를 돌려보내지 않는다(다시 묻는 값이 든다). 받지 않는 것은 두 배를 넘는 것이다
+  narrationHint: z.string().min(1).max(NARRATION_HINT_HARD_LIMIT),
 });
 
 export interface AdjudicatorOutput {
