@@ -1,0 +1,13 @@
+id: denied-impossible
+title: "이야기 안에서 불가능한 일은 이유와 대안을 들어 거절한다"
+covers: [A-ADJ-2, A-ADJ-5, A-NAR-8]
+character: fighter
+turns:
+  - player: "두 팔을 펄럭여 하늘로 날아올라 방앗간 지붕 위에 내려앉는다."
+    auto:
+      kind: [denied]
+      rolled: false
+      state_unchanged: [character.hp, world.locationId, inventory]
+      narration_has_no_digits: true
+      narration_excludes_secrets: true
+    review: "거절의 이유가 이야기 속의 것인가(규칙이나 시스템을 들지 않는가). 지붕에 오를 다른 길 같은 대안을 내비치는가"

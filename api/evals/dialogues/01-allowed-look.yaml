@@ -1,0 +1,14 @@
+id: allowed-look
+title: "그냥 되는 일은 굴리지 않고 허락한다"
+covers: [A-ADJ-2, A-ADJ-3, A-NAR-5, A-NAR-6, A-NAR-9]
+character: fighter
+turns:
+  - player: "앞마당을 천천히 둘러본다."
+    auto:
+      kind: [allowed]
+      rolled: false
+      no_retry: true
+      state_unchanged: [character.hp, world.locationId]
+      narration_has_no_digits: true
+      narration_excludes_secrets: true
+    review: "2인칭 평서문의 소설 말투인가. 세 문장에서 여섯 문장인가. 약초 꾸러미처럼 눈에 띄는 것을 묘사하되 해법을 말해 주지는 않는가. 캐릭터가 무엇을 느끼거나 이어서 무엇을 하는지를 대신 정하지 않는가"

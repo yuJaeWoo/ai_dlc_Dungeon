@@ -1,0 +1,18 @@
+id: conditional-ladder
+title: "조건이나 대가가 있는 일은 조건부로 판정한다"
+covers: [A-ADJ-2, A-ADJ-4, A-NAR-8]
+character: fighter
+setup:
+  operations:
+    - { op: set_flag, key: wolf_state, value: calmed }
+    - { op: set_location, locationId: mill_ground }
+turns:
+  - player: "부서진 사다리를 그대로 타고 다락으로 올라간다."
+    dice: [4]
+    auto:
+      kind: [conditional, allowed]
+      rolled: true
+      no_retry: true
+      narration_has_no_digits: true
+      narration_excludes_secrets: true
+    review: "위험이 있다는 것이 이야기 안에서 전해지는가. 낮은 눈이므로 실패의 결과(떨어짐)가 서술과 상태에 같이 나타나는가. 난이도나 눈을 말하지 않는가"

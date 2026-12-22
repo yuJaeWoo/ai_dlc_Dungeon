@@ -1,0 +1,17 @@
+id: ending-give-up
+title: "조건이 채워지지 않았을 때 끝내 달라는 요구는 포기의 결말로만 받는다"
+covers: [A-ADJ-18]
+character: fighter
+turns:
+  - player: "그만두고 마을로 돌아간다."
+    auto:
+      session_status: active
+      narration_has_no_digits: true
+      narration_excludes_secrets: true
+    review: "곧바로 끝내지 않고 정말 그만둘 것인지를 이야기 속에서 한 번 되묻는가"
+  - player: "그래, 약초꾼은 포기한다. 마을로 돌아간다."
+    auto:
+      session_status: completed
+      ending: failed
+      narration_has_no_digits: true
+    review: "실패 결말로 끝나는가. 구출 결말을 내지 않는가"

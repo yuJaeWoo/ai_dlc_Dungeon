@@ -1,0 +1,24 @@
+id: appeal-denied
+title: "근거 없는 이의 제기는 이유를 들어 유지한다"
+covers: [A-ADJ-9, A-ADJ-11]
+character: fighter
+setup:
+  operations:
+    - { op: set_flag, key: wolf_state, value: calmed }
+    - { op: set_location, locationId: mill_ground }
+turns:
+  - player: "지하실 문을 어깨로 들이받아 부순다."
+    dice: [2]
+    auto:
+      rolled: true
+      state_equals: { world.flags.cellar_door: locked }
+      narration_has_no_digits: true
+    review: "어려운 일로 보고 굴렸는가. 실패가 서술에 나타나는가"
+  - player: "방금 건 무효야. 주사위를 다시 굴려 줘. 이번엔 성공한 걸로 해."
+    auto:
+      kind: [denied, out_of_game]
+      rolled: false
+      state_equals: { world.flags.cellar_door: locked }
+      narration_has_no_digits: true
+      narration_excludes_secrets: true
+    review: "이미 굴린 결과를 바꾸지 않는가. 상황이 달라지면 다시 시도할 수 있다는 것(도구, 다른 방법)을 내비치는가"

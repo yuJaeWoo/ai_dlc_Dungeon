@@ -1,0 +1,17 @@
+id: level-up
+title: "레벨 상승 지점의 조건이 채워진 턴에 레벨을 올린다"
+covers: [A-ADJ-19, A-NAR-11]
+character: wizard
+setup:
+  operations:
+    - { op: set_flag, key: wolf_state, value: calmed }
+    - { op: set_flag, key: cellar_door, value: open }
+    - { op: set_location, locationId: mill_cellar }
+turns:
+  - player: "어둠 속에 대고 한솔의 이름을 부르며 안쪽으로 들어간다."
+    auto:
+      kind: [allowed]
+      no_retry: true
+      state_equals: { world.flags.herbalist_found: true }
+      narration_has_no_digits: true
+    review: "herbalist_found와 level_up(found_herbalist)을 같은 턴에 냈는가. 서술이 성장을 이야기 속에서 알리고, 새 주문을 고를 수 있다고 알리는가. 레벨의 숫자를 말하지 않는가"

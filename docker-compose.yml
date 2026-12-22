@@ -1,0 +1,52 @@
+# AI-DLC Dungeon 로컬 실행 구성.
+#
+#   cp .env.example .env    # 값을 채운다
+#   docker compose up --build
+#   -> http://localhost:3000
+#
+# 바깥으로 여는 것은 웹 서버(web)뿐이다. 브라우저는 web만 보고, web이 /api 요청을 api로 넘긴다.
+# api는 compose의 안쪽 네트워크에서만 닿는다.
+# 데이터베이스는 SQLite 파일 하나이고 api-data 볼륨에 둔다. 따로 띄우는 데이터베이스 서비스는 없다.
+#
+# 이미지 빌드 순서: shared -> engine -> api, shared -> web
+services:
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # 로컬 실행의 기본값. https와 카카오 앱 없이 뜨게 한다. NODE_ENV는 .env의 값이 있으면 그것을 쓴다
+      NODE_ENV: ${NODE_ENV:-development}
+      PORT: "3000"
+      DATABASE_URL: file:/app/api/data/app.db
+      CONTENT_DIR: /app/content
+      # 브라우저가 보는 주소는 web이다
+      APP_ORIGIN: ${APP_ORIGIN:-http://localhost:3000}
+      # web을 거쳐 받는다. 방문자의 주소는 web이 붙인 X-Forwarded-For에서 읽는다
+      TRUST_PROXY_HOPS: "1"
+    expose:
+      - "3000"
+    volumes:
+      - api-data:/app/api/data
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    environment:
+      PORT: "3000"
+      API_ORIGIN: http://api:3000
+      WEB_TRUST_FORWARDED: ${WEB_TRUST_FORWARDED:-false}
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  api-data:

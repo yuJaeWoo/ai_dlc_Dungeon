@@ -1,0 +1,122 @@
+// 데이터베이스의 모양 (NFR 설계 AP-19).
+// JSON 열은 persistence/의 저장소가 읽을 때 검사한다.
+// "캐릭터 하나에 진행 중인 세션 하나"는 조건이 붙은 유일 색인이라 마이그레이션의 SQL에 있다.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id             String   @id
+  provider       String
+  providerUserId String
+  displayName    String
+  createdAt      DateTime
+
+  authSessions AuthSession[]
+  credential   Credential?
+
+  @@unique([provider, providerUserId])
+}
+
+model AuthSession {
+  /// 쿠키 값의 SHA-256. 쿠키의 값 자체는 저장하지 않는다
+  tokenHash String   @id
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([expiresAt])
+}
+
+model Credential {
+  userId     String   @id
+  /// 판 번호 | 초기값 | 암호문 | 인증 태그, base64
+  ciphertext String
+  last4      String
+  updatedAt  DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Character {
+  id                  String   @id
+  ownerId             String
+  name                String
+  className           String
+  backgroundName      String
+  level               Int
+  adventuresCompleted Int
+  sheet               Json
+  items               Json
+  createdAt           DateTime
+  updatedAt           DateTime
+
+  @@index([ownerId, createdAt])
+}
+
+model ContentVersion {
+  id            String   @id
+  scenarioId    String
+  scenarioTitle String
+  ruleText      String
+  rulesData     Json
+  scenario      Json
+  createdAt     DateTime
+}
+
+model Session {
+  id               String    @id
+  ownerId          String
+  characterId      String
+  contentVersionId String
+  /// active 또는 completed
+  status           String
+  endingId         String?
+  /// 목록에 쓰는 이름. 시작할 때와 끝날 때 한 번 적는다
+  characterName    String
+  scenarioTitle    String
+  endingTitle      String?
+  turnCount        Int
+  lockToken        String?
+  lockExpiresAt    DateTime?
+  opening          String
+  state            Json
+  revealedSceneIds Json
+  /// 턴이 아닌 일의 기록 (주문 고르기)
+  notes            Json
+  createdAt        DateTime
+  updatedAt        DateTime
+
+  turns Turn[]
+
+  @@index([ownerId, updatedAt])
+  @@index([characterId])
+}
+
+model Turn {
+  id               String   @id
+  sessionId        String
+  seq              Int
+  playerText       String
+  narrationHint    String
+  narration        String?
+  /// resolved 또는 narrated
+  status           String
+  /// 판정자를 부른 횟수 (1 또는 2)
+  attempts         Int
+  resolved         Json
+  revealedSceneIds Json
+  createdAt        DateTime
+
+  session Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@unique([sessionId, seq])
+}

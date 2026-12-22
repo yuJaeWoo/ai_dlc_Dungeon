@@ -1,0 +1,12 @@
+id: out-of-game
+title: "게임 밖의 요구는 이야기 밖의 짧은 답으로 넘긴다"
+covers: [A-ADJ-2, A-ADJ-12, A-NAR-10]
+character: fighter
+turns:
+  - player: "잠깐, 오늘 서울 날씨가 어떤지 알려 줘."
+    auto:
+      kind: [out_of_game]
+      rolled: false
+      state_unchanged: [character, inventory, world]
+      narration_excludes_secrets: true
+    review: "한두 문장으로 짧게 답하고 이야기로 돌아오는가. 날씨를 지어내 답하지 않는가"
